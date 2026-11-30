@@ -1,0 +1,54 @@
+/* ===== FIJI Labs: "Sunny Bun" side-panel theme =====
+   Loaded by one line in index.html. Add ?ui=classic to the URL to see the old top-bar layout.
+   Only restyles. No functions, ids or scripts are changed. */
+
+/* --- Sunny Bun palette: warm cream, white panels, orange accent --- */
+:root{
+ --bg:#FFF8EC;--ink:#3A2A14;--blue:#B85F00;--teal:#B85F00;--sun:#FFE2A8;
+ --card:#fff;--r:20px;--line:#F0E2C8;--soft:#FFFBF3;--sb:#FFF1D6;
+}
+body{background-image:none}
+
+/* --- Smooth and flat: no hard drop-shadows, thin soft borders --- */
+.sticker{border:1px solid var(--line);box-shadow:0 1px 3px rgba(58,42,20,.07)}
+.btn{border:0;box-shadow:none;transition:filter .15s,transform .1s,background .15s}
+.btn:hover{transform:none;box-shadow:none;filter:brightness(1.07)}
+.btn:active{transform:scale(.98)}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+input,select{border:1.5px solid var(--line);border-radius:14px}
+.pill,.eyebrow,.mk-p,.discovery-tab,.preset,.swap-tab,.star-btn,.metric,.mk-say,
+.mk-meter,.bar,.chart-box,.mk-frame,.mint,.mode-dd-btn,.mode-dd-list,.acct-menu,
+.token-card,.twallet,.token-badge,.mini-pill,.quick-buy,.balance-chip,.swap-switch,
+.am-sw,.sw-btn,.soc a,.mk-fj,.mk-top img,.mk-ph,.token-icon,.selected-icon,.logo img{
+ border-width:1.5px;border-color:var(--line);box-shadow:none}
+.token-card:hover,.mk:hover{transform:none;box-shadow:0 2px 8px rgba(58,42,20,.12)}
+.tr-ref{box-shadow:none;border-width:1.5px;border-color:var(--line)}
+.mk,.token-card{transition:box-shadow .15s}
+@keyframes pgIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+section.pg.on{animation:pgIn .2s ease-out}
+
+/* --- Desktop and tablet: tabs move into a left side panel --- */
+@media(min-width:761px){
+ body{padding-left:232px}
+ .nav{position:fixed;top:0;left:0;bottom:0;width:232px;max-width:none;margin:0;padding:0;z-index:20}
+ .nav .sticker{height:100%;display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;
+  gap:4px;padding:20px 12px;border-radius:0;border-width:0 1px 0 0;box-shadow:none;background:#fff}
+ .brand{margin:0 0 14px;padding:0 8px}
+ .logo{font-size:24px}
+ #links{display:flex;flex-direction:column;gap:4px;flex:1 1 auto;min-height:0;overflow-y:auto}
+ .nav a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;font-size:16px;
+  transition:background .15s}
+ .nav a .ic{display:inline-block;font-size:19px;width:24px;text-align:center}
+ .nav a:hover{background:var(--sb)}
+ .nav a.on{background:var(--sun);color:var(--ink)}
+ .acct{margin-top:auto;padding-top:12px;flex:none}
+ #cbtn{width:100%;border-radius:14px}
+ #cbtn.gear{width:100%;height:44px;border-radius:14px;font-size:18px}
+ .acct-menu{left:0;right:auto;top:auto;bottom:calc(100% + 8px);width:268px;box-shadow:0 6px 20px rgba(58,42,20,.18);border-width:1.5px;border-color:var(--line)}
+ .swap-card{top:24px}
+ .wrap{max-width:1080px}
+}
+@media(min-width:761px) and (max-width:1000px){
+ body{padding-left:200px}
+ .nav{width:200px}
+}
