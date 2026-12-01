@@ -52,3 +52,28 @@ section.pg.on{animation:pgIn .2s ease-out}
  body{padding-left:200px}
  .nav{width:200px}
 }
+
+/* --- Phones: the same side panel, as a slim icon rail on the left --- */
+@media(max-width:760px){
+ body{padding-left:66px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+ .wrap{padding:0 10px}
+ .nav{position:fixed;top:0;left:0;bottom:0;width:66px;max-width:none;margin:0;padding:0;z-index:20}
+ .nav .sticker{height:100%;display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;
+  gap:2px;padding:10px 4px;border-radius:0;border-width:0 1px 0 0;box-shadow:none;background:#fff}
+ .brand{margin:0 0 8px;justify-content:center}
+ .logo{font-size:0;gap:0;justify-content:center}
+ .logo img{width:38px;height:38px}
+ #links{position:static;left:auto;right:auto;bottom:auto;display:flex;flex-direction:column;justify-content:flex-start;
+  gap:2px;flex:1 1 auto;min-height:0;overflow-y:auto;background:none;border:0;border-radius:0;box-shadow:none;padding:0}
+ .nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:12px;
+  font-size:10.5px;line-height:1.1;text-align:center;word-break:break-word}
+ .nav a .ic{display:block;font-size:20px}
+ .nav a.on{background:var(--sun);color:var(--ink)}
+ .acct{margin-top:auto;padding-top:8px;flex:none}
+ #cbtn,#cbtn.gear{width:100%;height:44px;min-height:44px;padding:0;border-radius:12px;font-size:0;display:flex;align-items:center;justify-content:center}
+ #cbtn::before{content:"👛";font-size:20px}
+ #cbtn.gear::before{content:"⚙️"}
+ .acct-menu{left:0;right:auto;top:auto;bottom:calc(100% + 8px);width:268px;max-width:calc(100vw - 80px);
+  box-shadow:0 6px 20px rgba(58,42,20,.18);border-width:1.5px;border-color:var(--line)}
+ #toast{bottom:calc(20px + env(safe-area-inset-bottom))}
+}
